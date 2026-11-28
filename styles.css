@@ -1,175 +1,677 @@
-:root {
-  --bg: #ffffff;
-  --fg: #111111;
-  --muted: #6b6b6b;
-  --line: #e5e5e5;
-  --accent: #111111;
-  --card: #f4f4f4;
-  --max: 1200px;
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+html {
+	--mobile-scale: 1.25;
+	--mobile-padding-offset: 0.3;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111111;
-    --fg: #f2f2f2;
-    --muted: #9a9a9a;
-    --line: #2a2a2a;
-    --accent: #f2f2f2;
-    --card: #1c1c1c;
-  }
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.5;
+	--swatch-1: rgba(0, 0, 0, 0.85);
+	--swatch-2: rgba(0, 0, 0, 0.75);
+	--swatch-3: rgba(0, 0, 0, 0.6);
+	--swatch-4: rgba(0, 0, 0, 0.4);
+    --swatch-5: rgba(0, 0, 0, 0.25);
 }
 
-a { color: inherit; }
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+body.mobile {
 }
 
-.logo { font-weight: 700; text-decoration: none; }
-
-.site-header nav a {
-  margin-left: 20px;
-  text-decoration: none;
-  color: var(--muted);
-}
-.site-header nav a:hover { color: var(--fg); }
-
-main {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 24px;
+a:active,
+.linked:active,
+.zoomable::part(media):active {
+	opacity: 0.7;
 }
 
-section { padding: 48px 0; }
-
-.intro h1 {
-  font-size: clamp(2rem, 6vw, 4rem);
-  line-height: 1.05;
-  margin: 0 0 12px;
+.page a.active {
+	color: #ff0000;
 }
-.intro p { color: var(--muted); margin: 0; }
 
-h2 { font-size: 1.5rem; margin: 0 0 12px; }
-
-/* Filters */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
+sub {
+	position: relative;
+	vertical-align: baseline;
+	top: 0.3em;
 }
-.filters button {
-  font: inherit;
-  font-size: 14px;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+
+sup {
+	position: relative;
+	vertical-align: baseline;
+	top: -0.4em;
+}
+
+.small-caps {
+	font-variant: small-caps;
+    text-transform: lowercase;
+}
+
+ol {
+	margin: 0;
+	padding: 0 0 0 2.5em;
+}
+
+ul {
+	margin: 0;
+	padding: 0 0 0 2.0em;
+}
+
+ul.lineated {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	margin: 0 0 0 3em;
+	text-indent: -3em;
+}
+
+blockquote {
+	margin: 0;
+	padding: 0 0 0 2em;
+}
+
+hr {
+	background: rgba(127, 127, 127, 0.4);
+	border: 0;
+	height: 1px;
+	display: block;
+}
+
+.content {
+	border-color: rgba(0,0,0,.85);
+	border-width: 0.0rem;
+	border-style: solid;
+}
+
+bodycopy {
+	font-size: 1.60rem;
+	font-weight: 400;
+	color: #231f20;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	display: block;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+.mobile bodycopy {
+	font-size: 1.40rem;
+}
+
+bodycopy a {
+	color: #c900c0;
+	text-decoration: underline;
+}
+
+bodycopy a:hover {
+}
+
+h1 {
+	font-family: urbane;
+	font-style: normal;
+	font-weight: 700;
+	margin: 0;
+	font-size: 2.75rem;
+	line-height: 1.25;
+	color: #c9603d;
+	letter-spacing: 0;
+}
+
+.mobile h1 {
+	font-size: 2.40rem;
+}
+
+h1 a {
+	color: #c9603d;
+	text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+h1 a:hover {
+   color: #ef997c;
+}
+
+h2 {
+	font-family: urbane;
+	font-style: normal;
+	font-weight: 600;
+	margin: 0;
+	color: #352f2f;
+	font-size: 1.75rem;
+	line-height: 1.2;
+	letter-spacing: 0;
+}
+
+.mobile h2 {
+	font-size: 2.00rem;
+}
+
+h2 a {
+	color: #352f2f;
+	text-decoration: none;
+}
+
+h2 a:hover {
+}
+
+.mobile .caption {
+	font-size: 2rem;
+}
+
+.caption {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #000000;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1.15;
+	letter-spacing: 0;
+	display: inline-block;
+	border-width: 0.0rem;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+
+.caption a {
+	color: #000000;
+	text-decoration: none;
+}
+
+.caption a:hover {
+
+}
+
+media-item .caption {
+	margin-top: .5em;
+}
+
+.tags {
+	font-size: 1.5rem;
+	font-weight: 400;
+	color: #231F20;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1.15;
+	letter-spacing: 0;
+	display: inline-block;
+	border-width: 0.0rem;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+.tags a {
+	color: #787173;
+	text-decoration: none;
+}
+
+
+gallery-grid .caption,
+gallery-columnized .caption,
+gallery-justify .caption {
+    margin-top: 1em;
+	margin-bottom: 0.5em;
+}
+
+[thumbnail-index] .caption {
+	text-align: left;
+}
+
+[thumbnail-index] .caption .tags {
+	margin-top: 0.25em;
+}
+
+.page {
+	justify-content: center;
+}
+
+.page-content {
+	padding: 4.0rem;
+	text-align: left;
+	padding-top: 5rem;
+	padding-right: 0.0rem;
+	padding-left: 0.0rem;
+	padding-bottom: 10.0rem;
+	border-style: solid;
+	border-radius: 4.0rem;
+	background-color: #ffffff;
+}
+
+.mobile [id] .page-layout {
+    max-width: 92.5%;
+}
+
+.mobile [id] .page-content {
+}
+
+.page-layout {
+	align-items: flex-start;
+	max-width: 80%;
+	padding: 0.0rem;
+}
+
+media-item::part(media) {
+	border-radius: 5px;
+	border: 0;
+	padding: 0.0rem;
+	border-style: solid;
+	border-width: 0.0rem;
+	border-color: rgba(0,0,0,.85);;border-width: 0.0rem;
+	border-color: rgba(0,0,0,.85);
+
+}
+.quick-view {
+	height: 100%;
+	width: 100%;
+	padding: 3rem;
+	margin-top: auto;
+	margin-right: auto;
+	margin-bottom: auto;
+	margin-left: auto;
+	--quick-view-backdrop-filter: blur(0.5rem);
+}
+
+.quick-view-background {
+}
+
+.quick-view .caption {
+	color: rgba(255, 255, 255, 1.0);
+	padding: 20px 0;
+	text-align: center;
+	transition: 100ms opacity ease-in-out;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+}
+
+.quick-view .caption-background {
+	padding: 0.5rem 1rem;
+	display: inline-block;
+	background: rgba(0, 0, 0, 0.5);
+	border-radius: .5rem;
+	text-align: left;
+	max-width: 50rem;
+}
+
+.mobile .quick-view {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 10px;
+}
+
+.mobile .quick-view .caption {
+	padding: 10px 0;
+}
+
+.menu {
+	--text-style: "Menu";
+	font-size: 1.8rem;
+	font-weight: 700;
+	color: #423d3d;
+	font-family: urbane;
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	display: block;
+}
+
+.menu a {
+	color: #423d3d;
+	text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+.menu a:hover {
+	color: #ff0000;
+}
+
+.page-headers {
+	--text-style: "Page Headers";
+	font-size: 1.6rem;
+	font-weight: 700;
+	color: #000000;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	display: block;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+.mobile .page-headers {
+	font-size: 1.50rem;
+}
+
+.page-headers a {
+	color: #000000;
+	text-decoration: none;
+}
+
+.page-headers a:hover {
+	
+}
+
+.cs-title {
+	--text-style: "CS Title";
+	font-size: 1.50rem;
+	font-weight: 700;
+	color: #000000;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1;
+	letter-spacing: 0;
+	display: block;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+.mobile .cs-title {
+	font-size: 1.40rem;
+}
+
+.cs-title a {
+	color: #c900c0;
+	text-decoration: underline;
+}
+
+.cs-title a:hover {
+	
+}
+
+.cs-tag {
+	--text-style: "CS Tag";
+	font-size: 1.20rem;
+	font-weight: 400;
+	color: #231f20;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 2.3;
+	letter-spacing: 0;
+	display: block;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+.mobile .cs-tag {
+	font-size: 1.40rem;
+}
+
+.cs-tag a {
+	color: #c900c0;
+	text-decoration: underline;
+}
+
+.cs-tag a:hover {
+	
+}
+
+.cs-body {
+	--text-style: "CS Body";
+	font-size: 1.20rem;
+	font-weight: 400;
+	color: #605457;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1.35;
+	letter-spacing: 0;
+	display: block;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+}
+
+.mobile .cs-body {
+	font-size: 1.40rem;
+}
+
+.cs-body a {
+	color: #c900c0;
+	text-decoration: underline;
+}
+
+.cs-body a:hover {
+	
+}
+
+.mobile .quick-view .caption-background {
+	max-width: 100vw;
+}
+
+::part(slideshow-nav) {
+	--button-size: 30px;
+	--button-inset: 20px;
+	--button-icon-color: rgba(255, 255, 255, 0.9);
+	--button-icon-stroke-width: 1.5px;
+	--button-icon-stroke-linecap: none;
+	--button-background-color: rgba(87, 87, 87, 0.35);
+	--button-background-radius: 50%;
+	--button-active-opacity: 0.7;
+}
+
+gallery-slideshow::part(slideshow-nav) {
+	--button-inset: 15px;
+}
+
+.quick-view::part(slideshow-nav) {
+}
+
+.wallpaper-slideshow::part(slideshow-nav) {
+}
+
+.mobile ::part(slideshow-nav) {
+	--button-inset: 10px;
+}
+
+.mobile .quick-view::part(slideshow-nav) {
+	--button-inset: 25px;
+}
+
+shop-product {
+	font-size: 1.2rem;
+	max-width: 22rem;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	font-weight: 400;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+	letter-spacing: 0em;
+	margin-bottom: 1em;
+}
+
+shop-product::part(price) {
+	color: rgba(0, 0, 0, 0.75);
+	line-height: 1.1;
+	margin-bottom: 0.5em;
+}
+
+shop-product::part(dropdown) {
+	width: 100%;
+	color: rgba(0, 0, 0, 0.85);
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	background-color: rgba(255, 255, 255, 0.0);
+	background-image: url(https://static.cargo.site/assets/images/select-line-arrows.svg);
+	background-repeat: no-repeat;
+	background-position: top 0em right .1em;
+	line-height: 1.2;
+	padding: 0.58em 2em 0.55em 0.9em;
+	border-radius: 10em;
+	margin-bottom: 0.5em;
+}
+
+shop-product::part(button) {
+	background: rgba(0, 0, 0, 0.15);
+	color: rgba(0, 0, 0, 0.75);
+	text-align: left;
+	line-height: normal;
+	padding: 0.5em 1em;
+	cursor: pointer;
+	border-radius: 10em;
+}
+
+shop-product::part(button):active {
+	opacity: .7;
+}
+
+audio-player {
+	--text-color: rgba(0, 0, 0, 0.85);
+	--text-padding: 0 1.2em 0 1.0em;
+	--background-color: rgba(255, 255, 255, 0);
+	--buffer-background-color: rgba(0, 0, 0, 0.03);
+	--progress-background-color: rgba(0, 0, 0, 0.075);
+	--border-lines: 1px solid rgba(0, 0, 0, 0.2);
+	font-size: 1.2rem;
+	width: 32rem;
+	height: 2.75em;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	font-weight: 400;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+	line-height: normal;
+	letter-spacing: 0em;
+	margin-bottom: 0.5em;
+	border-radius: 10em;
+}
+
+audio-player::part(button) {
+	--icon-color: rgba(0, 0, 0, 0.85);
+	--icon-size: 32%;
+	--play-text: '';
+	--pause-text: '';
+	width: 3.15em;
+	display: inline-flex;
+	justify-content: center;
+	cursor: pointer;
+}
+
+audio-player::part(play-icon) {
+	padding-left: 0.6em;
+}
+
+audio-player::part(pause-icon) {
+	padding-left: 0.4em;
+}
+
+audio-player::part(progress-indicator) {
+	border-right: 1px solid rgba(0, 0, 0, 0);
+	height: 100%;
+	cursor: ew-resize;
+}
+
+audio-player::part(separator) {
+	border-right: var(--border-lines);
+}
+
+body.mobile audio-player {
+	max-width: 100%;
+}
+
+.mobile .content {
+}
+
+.mobile :is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index] {
+   padding: 1.25rem;
+}
+
+/* === Thumbnail index hover panel + text flip (global) === */
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index] {
+  --thumb-bg: #f3f4f6;         /* base background */
+  --thumb-bg-hover: #c9603d;   /* hover background */
+  --thumb-text: #000000;       /* base text */
+  --thumb-text-hover: #ffffff; /* hover text */
+
+  background: var(--thumb-bg);
+  border-radius: 0.5em;
+  padding: 0.75rem;
+  transition: background-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover {
+  background: var(--thumb-bg-hover);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+/* Light-DOM captions + tags */
+[thumbnail-index] .caption,
+[thumbnail-index] .tags {
+  color: var(--thumb-text);
+  transition: color .2s ease;
+}
+
+[thumbnail-index]:hover .caption,
+[thumbnail-index]:hover .tags {
+  color: var(--thumb-text-hover);
+    
+}
+
+.button-3 {
+	--text-style: "button 3";
+	font-size: 1.60rem;
+	font-weight: 640;
+	font-family: "Diatype Variable";
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	font-variation-settings: 'slnt' 0, 'MONO' 0;
+	color: #ffffff;
+	background: #c9603d;
+	display: inline-block;
+	border-radius: 999rem;
+	padding-top: 0.8rem;
+	padding-right: 1.8rem;
+	padding-bottom: 0.8rem;
+	padding-left: 1.8rem;
+}
+
+.mobile .button-3 {
+	font-size: 1.40rem;
+}
+
+.button-3 a {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.button-3 a:hover {
+	
+}
+
+.button-3 a.active {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+/* Make everything inside .tags follow the color flip (links, spans, SVGs, etc.) */
+[thumbnail-index]:hover .tags,
+[thumbnail-index]:hover .tags *,
+[thumbnail-index]:hover .caption .tags,
+[thumbnail-index]:hover .caption .tags * {
+  color: var(--thumb-text-hover) !important;
+  fill: var(--thumb-text-hover);
+  border-color: var(--thumb-text-hover);
+    transition: color .2s ease;
+}
+[thumbnail-index] .tags a { color: inherit !important; }
+
+/* Shadow-DOM parts if exposed by the component */
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]::part(thumbnail-index) {
   background: transparent;
-  color: var(--fg);
-  cursor: pointer;
+  transition: background-color .2s ease;
 }
-.filters button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover::part(thumbnail-index) {
+  background: var(--thumb-bg-hover);
 }
-
-/* Project grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]::part(caption),
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]::part(tags) {
+  color: var(--thumb-text);
+  transition: color .2s ease;
 }
-
-.card {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.card .thumb {
-  aspect-ratio: 4 / 3;
-  background: var(--card);
-  overflow: hidden;
-}
-.card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-.card:hover img,
-.card:focus-visible img { transform: scale(1.03); }
-.card h3 { margin: 10px 0 2px; font-size: 1rem; }
-.card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-/* Dialog */
-.project-dialog {
-  width: min(900px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  padding: 32px;
-  border: 0;
-  background: var(--bg);
-  color: var(--fg);
-}
-.project-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
-.project-dialog .close {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  font-size: 28px;
-  border: 0;
-  background: none;
-  color: var(--fg);
-  cursor: pointer;
-}
-.project-dialog img { width: 100%; display: block; margin-bottom: 16px; }
-.project-dialog h2 { margin-top: 0; }
-.project-dialog .meta { color: var(--muted); font-size: 14px; }
-
-.about p, .contact p { max-width: 60ch; }
-.about, .contact { border-top: 1px solid var(--line); }
-
-.site-footer {
-  padding: 24px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  border-top: 1px solid var(--line);
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover::part(caption),
+:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover::part(tags) {
+  color: var(--thumb-text-hover);
 }
 
-@media (max-width: 600px) {
-  .site-header { padding: 12px 16px; }
-  .site-header nav a { margin-left: 14px; }
-  main { padding: 0 16px; }
-  section { padding: 32px 0; }
-  .project-dialog { padding: 24px 16px; }
+/* Fallback: common Light-DOM class names for the thumb strip itself */
+[thumbnail-index] .thumbnail-index,
+[thumbnail-index] .thumb-index,
+[thumbnail-index] .thumbnails,
+[thumbnail-index] .thumbs {
+  background: inherit;
+  border-radius: 0.5em;
+  transition: background-color .2s ease;
+}
+[thumbnail-index]:hover .thumbnail-index,
+[thumbnail-index]:hover .thumb-index,
+[thumbnail-index]:hover .thumbnails,
+[thumbnail-index]:hover .thumbs {
+  background: var(--thumb-bg-hover);
 }
