@@ -30,8 +30,8 @@
 
 const PROJECTS = [
   { title: "UCLA School of the Arts and Architecture",  tags: ["Design and Illustrations"], image: "", page: "/projects/soaa.html", home: true,  cargoSet: "L2710729009" },
-  { title: "Project 2",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "E2977770204" },
-  { title: "Project 3",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "Z2860077452" },
+  { title: "Climate Justice Conversations",  tags: ["Branding and Identity"], image: "", page: "/projects/climatejustice.html", home: true,  cargoSet: "E2977770204" },
+  { title: "Munchmals",  tags: ["Packaging and concept"], image: "", page: "/projects/munchmals.html", home: true,  cargoSet: "Z2860077452" },
   { title: "Project 4",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "H3382634283" },
   { title: "Project 5",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "G1424907104" },
   { title: "Project 6",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "D0281336275" },
