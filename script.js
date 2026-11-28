@@ -1,116 +1,130 @@
-// Edit this list to add, remove, or change projects.
-// Images can be local files (e.g. "images/project-1.jpg") or full URLs.
-const projects = [
-  {
-    title: "Project One",
-    year: 2025,
-    category: "Design",
-    image: "https://picsum.photos/seed/one/800/600",
-    description: "A short description of the project, the brief, and what you made."
-  },
-  {
-    title: "Project Two",
-    year: 2025,
-    category: "Photography",
-    image: "https://picsum.photos/seed/two/800/600",
-    description: "A short description of the project, the brief, and what you made."
-  },
-  {
-    title: "Project Three",
-    year: 2024,
-    category: "Web",
-    image: "https://picsum.photos/seed/three/800/600",
-    description: "A short description of the project, the brief, and what you made.",
-    link: "https://example.com"
-  },
-  {
-    title: "Project Four",
-    year: 2024,
-    category: "Design",
-    image: "https://picsum.photos/seed/four/800/600",
-    description: "A short description of the project, the brief, and what you made."
-  },
-  {
-    title: "Project Five",
-    year: 2023,
-    category: "Photography",
-    image: "https://picsum.photos/seed/five/800/600",
-    description: "A short description of the project, the brief, and what you made."
-  },
-  {
-    title: "Project Six",
-    year: 2023,
-    category: "Web",
-    image: "https://picsum.photos/seed/six/800/600",
-    description: "A short description of the project, the brief, and what you made."
-  }
+/* ==========================================================================
+   script.js: shared by every page.
+
+   1. PROJECTS: the list of projects shown on the Home and Work pages.
+      To add, remove or reorder a project, edit this list. Nothing else
+      needs to change.
+   2. The code that draws the project tiles.
+   3. The code that opens About as an overlay.
+   ========================================================================== */
+
+
+/* ---------- 1. Projects --------------------------------------------------
+
+   Each project has:
+     title     the name shown under the tile
+     tags      the small grey text under the title (a list of words)
+     image     path or URL of the thumbnail, e.g. "images/my-project.jpg".
+               Leave it as "" to show a gray placeholder.
+     video     (optional) path to a looping video to use instead of the image
+     page      (optional) the project's own page, e.g. "projects/my-project.html".
+               Leave it as "" and the tile is not clickable yet.
+     home      true = also show this project on the Home page
+     cargoSet  the Cargo set ID this tile came from, kept so you can match it
+               to the old site. You can delete it once you've filled in the rest.
+
+   The Cargo code only had set IDs, not the titles or images, so every
+   project below is a placeholder. They are in the same order as on the
+   Cargo Work page.
+   ------------------------------------------------------------------------- */
+
+const PROJECTS = [
+  { title: "Project 1",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "L2710729009" },
+  { title: "Project 2",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "E2977770204" },
+  { title: "Project 3",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "Z2860077452" },
+  { title: "Project 4",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "H3382634283" },
+  { title: "Project 5",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "G1424907104" },
+  { title: "Project 6",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "D0281336275" },
+  { title: "Project 7",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "F1939532521" },
+  { title: "Project 8",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "L1200468446" },
+  { title: "Project 9",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "R1917593182" },
+  { title: "Project 10", tags: ["Tag"], image: "", page: "", home: false, cargoSet: "U2717923769" },
+  { title: "Project 11", tags: ["Tag"], image: "", page: "", home: false, cargoSet: "H3903400943" },
+  { title: "Project 12", tags: ["Tag"], image: "", page: "", home: false, cargoSet: "Y1693420948" }
 ];
 
-const grid = document.getElementById("project-grid");
-const filters = document.getElementById("filters");
-const dialog = document.getElementById("project-dialog");
-const dialogBody = document.getElementById("dialog-body");
 
-function el(tag, props = {}, children = []) {
-  const node = document.createElement(tag);
-  Object.assign(node, props);
-  for (const child of children) node.append(child);
-  return node;
-}
+/* ---------- 2. Project tiles ---------------------------------------------
 
-function renderGrid(category) {
-  grid.replaceChildren();
-  projects
-    .filter((p) => category === "All" || p.category === category)
-    .forEach((project) => {
-      const card = el("button", { className: "card", type: "button" }, [
-        el("div", { className: "thumb" }, [
-          el("img", { src: project.image, alt: project.title, loading: "lazy" })
-        ]),
-        el("h3", { textContent: project.title }),
-        el("p", { textContent: `${project.category} · ${project.year}` })
-      ]);
-      card.addEventListener("click", () => openProject(project));
-      grid.append(card);
-    });
-}
+   Any element with class "project-grid" is filled with tiles.
+   data-show="home" shows only projects marked home: true;
+   data-show="all" shows every project.
+   ------------------------------------------------------------------------- */
 
-function renderFilters() {
-  const categories = ["All", ...new Set(projects.map((p) => p.category))];
-  categories.forEach((category, i) => {
-    const button = el("button", { type: "button", textContent: category });
-    button.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    button.addEventListener("click", () => {
-      filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
-      button.setAttribute("aria-pressed", "true");
-      renderGrid(category);
-    });
-    filters.append(button);
-  });
-}
+function makeTile(project) {
+  // A tile is a link if the project has a page, otherwise a plain box.
+  const tile = document.createElement(project.page ? "a" : "div");
+  tile.className = "tile";
+  if (project.page) tile.href = project.page;
 
-function openProject(project) {
-  const children = [
-    el("img", { src: project.image, alt: project.title }),
-    el("h2", { textContent: project.title }),
-    el("p", { className: "meta", textContent: `${project.category} · ${project.year}` }),
-    el("p", { textContent: project.description })
-  ];
-  if (project.link) {
-    children.push(el("p", {}, [
-      el("a", { href: project.link, target: "_blank", rel: "noopener", textContent: "View project ↗" })
-    ]));
+  let media;
+  if (project.video) {
+    media = document.createElement("video");
+    Object.assign(media, { src: project.video, autoplay: true, loop: true, muted: true, playsInline: true });
+  } else if (project.image) {
+    media = document.createElement("img");
+    Object.assign(media, { src: project.image, alt: project.title, loading: "lazy" });
+  } else {
+    media = document.createElement("span");
+    media.className = "placeholder";
   }
-  dialogBody.replaceChildren(...children);
-  dialog.showModal();
+
+  const title = document.createElement("span");
+  title.className = "tile-title";
+  title.textContent = project.title;
+
+  const tags = document.createElement("span");
+  tags.className = "tile-tags";
+  tags.textContent = (project.tags || []).join(", ");
+
+  tile.append(media, title, tags);
+  return tile;
 }
 
-document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (e) => {
-  if (e.target === dialog) dialog.close();
+document.querySelectorAll(".project-grid").forEach((grid) => {
+  const homeOnly = grid.dataset.show === "home";
+  PROJECTS
+    .filter((p) => !homeOnly || p.home)
+    .forEach((p) => grid.append(makeTile(p)));
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
 
-renderFilters();
-renderGrid("All");
+/* ---------- 3. About overlay ---------------------------------------------
+
+   Links with data-overlay open that page's .overlay-content on top of the
+   current page, like the Cargo overlay. If that doesn't work (for example
+   when a file is opened straight from your computer), the link just goes
+   to the page as normal.
+   ------------------------------------------------------------------------- */
+
+document.querySelectorAll("a[data-overlay]").forEach((link) => {
+  link.addEventListener("click", async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(link.href);
+      if (!response.ok) throw new Error(response.status);
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const content = doc.querySelector(".overlay-content");
+      if (!content) throw new Error("no .overlay-content");
+      openOverlay(content);
+    } catch {
+      window.location.href = link.href;
+    }
+  });
+});
+
+function openOverlay(content) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "overlay";
+  dialog.append(document.importNode(content, true));
+  document.body.append(dialog);
+
+  const close = () => dialog.close();
+  dialog.querySelectorAll("[data-close]").forEach((el) =>
+    el.addEventListener("click", (e) => { e.preventDefault(); close(); })
+  );
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
+  dialog.addEventListener("close", () => dialog.remove());
+
+  dialog.showModal();
+}

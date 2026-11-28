@@ -1,29 +1,43 @@
-<!-- This is supposed to be an overlay that displays whenever anyone clicks the 'about' button in the header--> 
-<style>
-    [id="B2054311015"] .page-layout {
-        max-width: 63%;
-        padding: 27.4rem;
-        padding-top: 4.5rem;
-        padding-right: 0rem;
-        padding-left: 0rem;
-        --page-layout-mix: normal;
-        padding-bottom: 0rem;
-    }
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Nicholas Ismael Martinez</title>
+  <meta name="description" content="Nicholas Ismael Martinez is an artist and designer based in Los Angeles.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Header: the same on every page. If you change the menu, change it on every page. -->
+    <header class="site-header">
+      <h1><a href="index.html">Nicholas Ismael Martinez</a></h1>
+      <ul class="menu">
+        <li><a href="work.html">MORE WORK</a></li>
+        <li><a href="about.html" data-overlay aria-current="page">ABOUT</a></li>
+        <li><a href="contact.html">REACH OUT</a></li>
+        <li><a href="photography.html">PHOTOGRAPHY</a></li>
+      </ul>
+    </header>
 
-    [id="B2054311015"].page {
-        --page-backdrop-filter: blur(0.50rem);
-        min-height: var(--viewport-height);
-    }
+    <!-- Everything inside .overlay-content is what shows in the About overlay
+         when someone clicks ABOUT in the header. This page also works on its own. -->
+    <main class="overlay-content">
+      <div class="split">
+        <!-- Portrait: replace the span with <img src="images/portrait.jpg" alt="Nicholas Ismael Martinez"> -->
+        <span class="placeholder" role="img" aria-label="Portrait placeholder"></span>
 
-    [id="B2054311015"] .page-content {
-        padding: 3.5rem;
-        align-items: flex-start;
-        height: auto;
-}
-</style>
+        <div>
+          <p>Nicholas Ismael Martinez is an artist and designer based in Los Angeles, California.</p>
+          <p>He holds a BA in Design Media Arts and a Minor in Digital Humanities at University of California, Los Angeles.</p>
+          <p>He works as an In-House Designer for UCLA Arts and Architecture working on projects across the Dean’s Office Strategic Communications team, Design Media Arts Department, and the Fowler Museum at UCLA.</p>
+        </div>
+      </div>
 
-<br>
-<column-set gutter="1.5rem"><column-unit slot="0" span="5"><media-item class="zoomable" hash="C2069926766569006016885901777713"></media-item><br>
-</column-unit><column-unit slot="1" span="7">Nicholas Ismael Martinez is an artist and designer based in Los Angeles, California.<br><br>He holds a BA in Design Media Arts and a Minor in Digital Humanities at University of California, Los Angeles.&nbsp;<br><br>He works as a In-House Designer for UCLA Arts and Architecture working on projects across the Dean’s Office Strategic Communications team, Design Media Arts Department, and the Fowler Museum at UCLA.<br>
-</column-unit></column-set><br>
-<column-set><column-unit slot="0"><div style="text-align: center"><a class="button-3" href="#" rel="close-overlay">Exit Overlay</a></div></column-unit></column-set>
+      <p class="center"><a class="button" href="index.html" data-close>Exit Overlay</a></p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
