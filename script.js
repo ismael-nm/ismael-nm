@@ -29,7 +29,7 @@
    ------------------------------------------------------------------------- */
 
 const PROJECTS = [
-  { title: "Project 1",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "L2710729009" },
+  { title: "UCLA School of the Arts and Architecture",  tags: ["Design and Illustrations"], image: "", page: "/projects/soaa.html", home: true,  cargoSet: "L2710729009" },
   { title: "Project 2",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "E2977770204" },
   { title: "Project 3",  tags: ["Tag"], image: "", page: "", home: true,  cargoSet: "Z2860077452" },
   { title: "Project 4",  tags: ["Tag"], image: "", page: "", home: false, cargoSet: "H3382634283" },
