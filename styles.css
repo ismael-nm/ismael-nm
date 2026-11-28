@@ -1,677 +1,326 @@
+/* ==========================================================================
+   styles.css: one stylesheet for every page on the site.
+
+   Converted from the Cargo site's CSS. Sizes use "rem", and the root size is
+   set so 1rem = 10px. That keeps Cargo's numbers as they were:
+   1.6rem = 16px, 2.75rem = 27.5px, and so on.
+
+   To change a colour or font across the whole site, edit the variables
+   in the "Settings" block below.
+   ========================================================================== */
+
+
+/* ---------- Settings ------------------------------------------------------ */
+
+:root {
+  /* Colours */
+  --color-page:        #ffffff;   /* page background */
+  --color-text:        #231f20;   /* body text */
+  --color-text-soft:   #605457;   /* case study body text */
+  --color-heading:     #352f2f;   /* h2 */
+  --color-menu:        #423d3d;   /* header menu links */
+  --color-accent:      #c9603d;   /* name, buttons, tile hover */
+  --color-accent-soft: #ef997c;   /* name on hover */
+  --color-link:        #c900c0;   /* links inside text */
+  --color-menu-hover:  #ff0000;   /* menu link on hover */
+  --color-tag:         #787173;   /* tags under project titles */
+  --color-tile:        #f3f4f6;   /* project tile background */
+  --color-placeholder: #c8c8c8;   /* gray stand-in for missing images */
+
+  /* Fonts. "Diatype Variable" and "urbane" were the Cargo fonts. They only
+     show if they are installed or loaded (e.g. an Adobe Fonts kit for urbane);
+     otherwise the next font in each list is used. */
+  --font-body:    "Diatype Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: urbane, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --page-width:  80%;     /* how wide the content column is */
+  --gutter:      2rem;    /* space between columns */
+  --radius:      0.5em;   /* rounded corners on tiles */
+  --media-radius: 5px;    /* rounded corners on images */
+}
+
+
+/* ---------- Base ---------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
 html {
-	--mobile-scale: 1.25;
-	--mobile-padding-offset: 0.3;
+  font-size: 62.5%;        /* 1rem = 10px */
+  scroll-behavior: smooth;
 }
 
 body {
-	--swatch-1: rgba(0, 0, 0, 0.85);
-	--swatch-2: rgba(0, 0, 0, 0.75);
-	--swatch-3: rgba(0, 0, 0, 0.6);
-	--swatch-4: rgba(0, 0, 0, 0.4);
-    --swatch-5: rgba(0, 0, 0, 0.25);
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
-body.mobile {
-}
+img, video { max-width: 100%; display: block; }
 
-a:active,
-.linked:active,
-.zoomable::part(media):active {
-	opacity: 0.7;
-}
-
-.page a.active {
-	color: #ff0000;
-}
-
-sub {
-	position: relative;
-	vertical-align: baseline;
-	top: 0.3em;
-}
-
-sup {
-	position: relative;
-	vertical-align: baseline;
-	top: -0.4em;
-}
-
-.small-caps {
-	font-variant: small-caps;
-    text-transform: lowercase;
-}
-
-ol {
-	margin: 0;
-	padding: 0 0 0 2.5em;
-}
-
-ul {
-	margin: 0;
-	padding: 0 0 0 2.0em;
-}
-
-ul.lineated {
-	margin: 0;
-	padding: 0;
-	list-style-type: none;
-	margin: 0 0 0 3em;
-	text-indent: -3em;
-}
-
-blockquote {
-	margin: 0;
-	padding: 0 0 0 2em;
-}
+a { color: var(--color-link); }
+a:active { opacity: 0.7; }
 
 hr {
-	background: rgba(127, 127, 127, 0.4);
-	border: 0;
-	height: 1px;
-	display: block;
+  border: 0;
+  height: 1px;
+  background: rgba(127, 127, 127, 0.4);
 }
 
-.content {
-	border-color: rgba(0,0,0,.85);
-	border-width: 0.0rem;
-	border-style: solid;
-}
+sub { position: relative; vertical-align: baseline; top: 0.3em; }
+sup { position: relative; vertical-align: baseline; top: -0.4em; }
 
-bodycopy {
-	font-size: 1.60rem;
-	font-weight: 400;
-	color: #231f20;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1.2;
-	letter-spacing: 0;
-	display: block;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-}
+.small-caps { font-variant: small-caps; text-transform: lowercase; }
 
-.mobile bodycopy {
-	font-size: 1.40rem;
-}
 
-bodycopy a {
-	color: #c900c0;
-	text-decoration: underline;
-}
-
-bodycopy a:hover {
-}
+/* ---------- Headings ------------------------------------------------------ */
 
 h1 {
-	font-family: urbane;
-	font-style: normal;
-	font-weight: 700;
-	margin: 0;
-	font-size: 2.75rem;
-	line-height: 1.25;
-	color: #c9603d;
-	letter-spacing: 0;
-}
-
-.mobile h1 {
-	font-size: 2.40rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.75rem;
+  line-height: 1.25;
+  color: var(--color-accent);
 }
 
 h1 a {
-	color: #c9603d;
-	text-decoration: none;
-    transition: color 0.3s ease-in-out;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
 }
-
-h1 a:hover {
-   color: #ef997c;
-}
+h1 a:hover { color: var(--color-accent-soft); }
 
 h2 {
-	font-family: urbane;
-	font-style: normal;
-	font-weight: 600;
-	margin: 0;
-	color: #352f2f;
-	font-size: 1.75rem;
-	line-height: 1.2;
-	letter-spacing: 0;
-}
-
-.mobile h2 {
-	font-size: 2.00rem;
-}
-
-h2 a {
-	color: #352f2f;
-	text-decoration: none;
-}
-
-h2 a:hover {
-}
-
-.mobile .caption {
-	font-size: 2rem;
-}
-
-.caption {
-	font-size: 1.5rem;
-	font-weight: 700;
-	color: #000000;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1.15;
-	letter-spacing: 0;
-	display: inline-block;
-	border-width: 0.0rem;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
+  margin: 0 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--color-heading);
 }
 
 
-.caption a {
-	color: #000000;
-	text-decoration: none;
-}
+/* ---------- Page layout --------------------------------------------------- */
 
-.caption a:hover {
-
-}
-
-media-item .caption {
-	margin-top: .5em;
-}
-
-.tags {
-	font-size: 1.5rem;
-	font-weight: 400;
-	color: #231F20;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1.15;
-	letter-spacing: 0;
-	display: inline-block;
-	border-width: 0.0rem;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-}
-
-.tags a {
-	color: #787173;
-	text-decoration: none;
-}
-
-
-gallery-grid .caption,
-gallery-columnized .caption,
-gallery-justify .caption {
-    margin-top: 1em;
-	margin-bottom: 0.5em;
-}
-
-[thumbnail-index] .caption {
-	text-align: left;
-}
-
-[thumbnail-index] .caption .tags {
-	margin-top: 0.25em;
-}
-
+/* Every page wraps its content in <div class="page">. */
 .page {
-	justify-content: center;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 5rem 0 10rem;
 }
 
-.page-content {
-	padding: 4.0rem;
-	text-align: left;
-	padding-top: 5rem;
-	padding-right: 0.0rem;
-	padding-left: 0.0rem;
-	padding-bottom: 10.0rem;
-	border-style: solid;
-	border-radius: 4.0rem;
-	background-color: #ffffff;
-}
 
-.mobile [id] .page-layout {
-    max-width: 92.5%;
-}
+/* ---------- Header and menu ----------------------------------------------- */
 
-.mobile [id] .page-content {
-}
-
-.page-layout {
-	align-items: flex-start;
-	max-width: 80%;
-	padding: 0.0rem;
-}
-
-media-item::part(media) {
-	border-radius: 5px;
-	border: 0;
-	padding: 0.0rem;
-	border-style: solid;
-	border-width: 0.0rem;
-	border-color: rgba(0,0,0,.85);;border-width: 0.0rem;
-	border-color: rgba(0,0,0,.85);
-
-}
-.quick-view {
-	height: 100%;
-	width: 100%;
-	padding: 3rem;
-	margin-top: auto;
-	margin-right: auto;
-	margin-bottom: auto;
-	margin-left: auto;
-	--quick-view-backdrop-filter: blur(0.5rem);
-}
-
-.quick-view-background {
-}
-
-.quick-view .caption {
-	color: rgba(255, 255, 255, 1.0);
-	padding: 20px 0;
-	text-align: center;
-	transition: 100ms opacity ease-in-out;
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	right: 0;
-}
-
-.quick-view .caption-background {
-	padding: 0.5rem 1rem;
-	display: inline-block;
-	background: rgba(0, 0, 0, 0.5);
-	border-radius: .5rem;
-	text-align: left;
-	max-width: 50rem;
-}
-
-.mobile .quick-view {
-	width: 100%;
-	height: 100%;
-	margin: 0;
-	padding: 10px;
-}
-
-.mobile .quick-view .caption {
-	padding: 10px 0;
-}
+.site-header { margin-bottom: 3rem; }
 
 .menu {
-	--text-style: "Menu";
-	font-size: 1.8rem;
-	font-weight: 700;
-	color: #423d3d;
-	font-family: urbane;
-	font-style: normal;
-	line-height: 1.2;
-	letter-spacing: 0;
-	display: block;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
+
+.menu li { flex: 1 1 0; }
 
 .menu a {
-	color: #423d3d;
-	text-decoration: none;
-    transition: color 0.3s ease-in-out;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-menu);
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
 }
 
-.menu a:hover {
-	color: #ff0000;
+.menu a:hover,
+.menu a[aria-current="page"] { color: var(--color-menu-hover); }
+
+/* The little ↗ arrow after each menu link */
+.menu a::after { content: " \2197"; }
+
+
+/* ---------- Project grid -------------------------------------------------- */
+
+/* A grid of project tiles. Add class "cols-2" or "cols-3" to set columns. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.project-grid.cols-2 { --cols: 2; }
+.project-grid.cols-3 { --cols: 3; }
+
+/* One tile: image, title, tags. Turns orange with white text on hover. */
+.tile {
+  display: block;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--color-tile);
+  color: #000000;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
-.page-headers {
-	--text-style: "Page Headers";
-	font-size: 1.6rem;
-	font-weight: 700;
-	color: #000000;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1.2;
-	letter-spacing: 0;
-	display: block;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
+.tile:hover,
+.tile:focus-visible {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-.mobile .page-headers {
-	font-size: 1.50rem;
+.tile img,
+.tile video,
+.tile .placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--media-radius);
 }
 
-.page-headers a {
-	color: #000000;
-	text-decoration: none;
+.tile-title {
+  display: block;
+  margin-top: 1em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-.page-headers a:hover {
-	
+.tile-tags {
+  display: block;
+  margin: 0.25em 0 0.5em;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--color-tag);
+  transition: color 0.2s ease;
 }
+.tile:hover .tile-tags,
+.tile:focus-visible .tile-tags { color: #ffffff; }
+
+
+/* ---------- Gray placeholder for missing images or videos ----------------- */
+
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-placeholder);
+  border-radius: var(--media-radius);
+}
+
+
+/* ---------- Two-column block (image + text), used on About ---------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;   /* Cargo's 5 / 7 column split */
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.split .placeholder { aspect-ratio: 3 / 4; }
+
+
+/* ---------- Button -------------------------------------------------------- */
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border: 0;
+  border-radius: 999rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 640;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.center { text-align: center; }
+
+
+/* ---------- Case study text styles (for project pages) -------------------- */
 
 .cs-title {
-	--text-style: "CS Title";
-	font-size: 1.50rem;
-	font-weight: 700;
-	color: #000000;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1;
-	letter-spacing: 0;
-	display: block;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-}
-
-.mobile .cs-title {
-	font-size: 1.40rem;
-}
-
-.cs-title a {
-	color: #c900c0;
-	text-decoration: underline;
-}
-
-.cs-title a:hover {
-	
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
 }
 
 .cs-tag {
-	--text-style: "CS Tag";
-	font-size: 1.20rem;
-	font-weight: 400;
-	color: #231f20;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 2.3;
-	letter-spacing: 0;
-	display: block;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-}
-
-.mobile .cs-tag {
-	font-size: 1.40rem;
-}
-
-.cs-tag a {
-	color: #c900c0;
-	text-decoration: underline;
-}
-
-.cs-tag a:hover {
-	
+  display: block;
+  font-size: 1.2rem;
+  line-height: 2.3;
 }
 
 .cs-body {
-	--text-style: "CS Body";
-	font-size: 1.20rem;
-	font-weight: 400;
-	color: #605457;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1.35;
-	letter-spacing: 0;
-	display: block;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
+  display: block;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: var(--color-text-soft);
 }
 
-.mobile .cs-body {
-	font-size: 1.40rem;
+
+/* ---------- About overlay ------------------------------------------------- */
+
+/* The About page opens on top of the current page as an overlay.
+   Its look matches the Cargo overlay: blurred backdrop, white rounded card. */
+.overlay {
+  width: min(63%, 100rem);
+  max-width: none;
+  max-height: calc(100% - 6rem);
+  margin: 4.5rem auto auto;
+  padding: 3.5rem;
+  border: 0;
+  border-radius: 4rem;
+  background: var(--color-page);
+  color: var(--color-text);
 }
 
-.cs-body a {
-	color: #c900c0;
-	text-decoration: underline;
+.overlay::backdrop {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
 }
 
-.cs-body a:hover {
-	
-}
 
-.mobile .quick-view .caption-background {
-	max-width: 100vw;
-}
+/* ---------- Phones -------------------------------------------------------- */
 
-::part(slideshow-nav) {
-	--button-size: 30px;
-	--button-inset: 20px;
-	--button-icon-color: rgba(255, 255, 255, 0.9);
-	--button-icon-stroke-width: 1.5px;
-	--button-icon-stroke-linecap: none;
-	--button-background-color: rgba(87, 87, 87, 0.35);
-	--button-background-radius: 50%;
-	--button-active-opacity: 0.7;
-}
+@media (max-width: 700px) {
+  :root { --page-width: 92.5%; }
 
-gallery-slideshow::part(slideshow-nav) {
-	--button-inset: 15px;
-}
+  body { font-size: 1.4rem; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 2rem; }
 
-.quick-view::part(slideshow-nav) {
-}
+  .page { padding-top: 3rem; }
 
-.wallpaper-slideshow::part(slideshow-nav) {
-}
+  /* Menu links stack, one per line */
+  .menu { flex-direction: column; gap: 0.4rem; }
 
-.mobile ::part(slideshow-nav) {
-	--button-inset: 10px;
-}
+  /* Grids and the About split become a single column */
+  .project-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .split { grid-template-columns: 1fr; }
 
-.mobile .quick-view::part(slideshow-nav) {
-	--button-inset: 25px;
-}
+  .tile { padding: 1.25rem; }
+  .tile-title, .tile-tags { font-size: 1.6rem; }
 
-shop-product {
-	font-size: 1.2rem;
-	max-width: 22rem;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	font-weight: 400;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-	letter-spacing: 0em;
-	margin-bottom: 1em;
-}
+  .cs-tag, .cs-body { font-size: 1.4rem; }
 
-shop-product::part(price) {
-	color: rgba(0, 0, 0, 0.75);
-	line-height: 1.1;
-	margin-bottom: 0.5em;
-}
-
-shop-product::part(dropdown) {
-	width: 100%;
-	color: rgba(0, 0, 0, 0.85);
-	border: 1px solid rgba(0, 0, 0, 0.2);
-	background-color: rgba(255, 255, 255, 0.0);
-	background-image: url(https://static.cargo.site/assets/images/select-line-arrows.svg);
-	background-repeat: no-repeat;
-	background-position: top 0em right .1em;
-	line-height: 1.2;
-	padding: 0.58em 2em 0.55em 0.9em;
-	border-radius: 10em;
-	margin-bottom: 0.5em;
-}
-
-shop-product::part(button) {
-	background: rgba(0, 0, 0, 0.15);
-	color: rgba(0, 0, 0, 0.75);
-	text-align: left;
-	line-height: normal;
-	padding: 0.5em 1em;
-	cursor: pointer;
-	border-radius: 10em;
-}
-
-shop-product::part(button):active {
-	opacity: .7;
-}
-
-audio-player {
-	--text-color: rgba(0, 0, 0, 0.85);
-	--text-padding: 0 1.2em 0 1.0em;
-	--background-color: rgba(255, 255, 255, 0);
-	--buffer-background-color: rgba(0, 0, 0, 0.03);
-	--progress-background-color: rgba(0, 0, 0, 0.075);
-	--border-lines: 1px solid rgba(0, 0, 0, 0.2);
-	font-size: 1.2rem;
-	width: 32rem;
-	height: 2.75em;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	font-weight: 400;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-	line-height: normal;
-	letter-spacing: 0em;
-	margin-bottom: 0.5em;
-	border-radius: 10em;
-}
-
-audio-player::part(button) {
-	--icon-color: rgba(0, 0, 0, 0.85);
-	--icon-size: 32%;
-	--play-text: '';
-	--pause-text: '';
-	width: 3.15em;
-	display: inline-flex;
-	justify-content: center;
-	cursor: pointer;
-}
-
-audio-player::part(play-icon) {
-	padding-left: 0.6em;
-}
-
-audio-player::part(pause-icon) {
-	padding-left: 0.4em;
-}
-
-audio-player::part(progress-indicator) {
-	border-right: 1px solid rgba(0, 0, 0, 0);
-	height: 100%;
-	cursor: ew-resize;
-}
-
-audio-player::part(separator) {
-	border-right: var(--border-lines);
-}
-
-body.mobile audio-player {
-	max-width: 100%;
-}
-
-.mobile .content {
-}
-
-.mobile :is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index] {
-   padding: 1.25rem;
-}
-
-/* === Thumbnail index hover panel + text flip (global) === */
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index] {
-  --thumb-bg: #f3f4f6;         /* base background */
-  --thumb-bg-hover: #c9603d;   /* hover background */
-  --thumb-text: #000000;       /* base text */
-  --thumb-text-hover: #ffffff; /* hover text */
-
-  background: var(--thumb-bg);
-  border-radius: 0.5em;
-  padding: 0.75rem;
-  transition: background-color .2s ease, box-shadow .2s ease, color .2s ease;
-}
-
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover {
-  background: var(--thumb-bg-hover);
-  box-shadow: 0 8px 24px rgba(0,0,0,.12);
-}
-
-/* Light-DOM captions + tags */
-[thumbnail-index] .caption,
-[thumbnail-index] .tags {
-  color: var(--thumb-text);
-  transition: color .2s ease;
-}
-
-[thumbnail-index]:hover .caption,
-[thumbnail-index]:hover .tags {
-  color: var(--thumb-text-hover);
-    
-}
-
-.button-3 {
-	--text-style: "button 3";
-	font-size: 1.60rem;
-	font-weight: 640;
-	font-family: "Diatype Variable";
-	font-style: normal;
-	line-height: 1.2;
-	letter-spacing: 0;
-	font-variation-settings: 'slnt' 0, 'MONO' 0;
-	color: #ffffff;
-	background: #c9603d;
-	display: inline-block;
-	border-radius: 999rem;
-	padding-top: 0.8rem;
-	padding-right: 1.8rem;
-	padding-bottom: 0.8rem;
-	padding-left: 1.8rem;
-}
-
-.mobile .button-3 {
-	font-size: 1.40rem;
-}
-
-.button-3 a {
-	color: #ffffff;
-	text-decoration: none;
-}
-
-.button-3 a:hover {
-	
-}
-
-.button-3 a.active {
-	color: #ffffff;
-	text-decoration: none;
-}
-
-/* Make everything inside .tags follow the color flip (links, spans, SVGs, etc.) */
-[thumbnail-index]:hover .tags,
-[thumbnail-index]:hover .tags *,
-[thumbnail-index]:hover .caption .tags,
-[thumbnail-index]:hover .caption .tags * {
-  color: var(--thumb-text-hover) !important;
-  fill: var(--thumb-text-hover);
-  border-color: var(--thumb-text-hover);
-    transition: color .2s ease;
-}
-[thumbnail-index] .tags a { color: inherit !important; }
-
-/* Shadow-DOM parts if exposed by the component */
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]::part(thumbnail-index) {
-  background: transparent;
-  transition: background-color .2s ease;
-}
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover::part(thumbnail-index) {
-  background: var(--thumb-bg-hover);
-}
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]::part(caption),
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]::part(tags) {
-  color: var(--thumb-text);
-  transition: color .2s ease;
-}
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover::part(caption),
-:is(gallery-grid, gallery-columnized, gallery-justify)[thumbnail-index]:hover::part(tags) {
-  color: var(--thumb-text-hover);
-}
-
-/* Fallback: common Light-DOM class names for the thumb strip itself */
-[thumbnail-index] .thumbnail-index,
-[thumbnail-index] .thumb-index,
-[thumbnail-index] .thumbnails,
-[thumbnail-index] .thumbs {
-  background: inherit;
-  border-radius: 0.5em;
-  transition: background-color .2s ease;
-}
-[thumbnail-index]:hover .thumbnail-index,
-[thumbnail-index]:hover .thumb-index,
-[thumbnail-index]:hover .thumbnails,
-[thumbnail-index]:hover .thumbs {
-  background: var(--thumb-bg-hover);
+  .overlay {
+    width: calc(100% - 2rem);
+    margin-top: 1rem;
+    padding: 2rem;
+    border-radius: 2rem;
+  }
 }
