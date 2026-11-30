@@ -34,8 +34,8 @@
   --font-display: urbane, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Layout */
-  --page-width:  60%;     /* how wide the content column is */
-  --gutter:      2rem;    /* space between columns */
+  --page-width:  80%;     /* how wide the content column is */
+  --gutter:      1rem;    /* space between columns */
   --radius:      0.5em;   /* rounded corners on tiles */
   --media-radius: 5px;    /* rounded corners on images */
 }
@@ -180,7 +180,7 @@ h2 {
 .tile video,
 .tile .placeholder {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--media-radius);
 }
