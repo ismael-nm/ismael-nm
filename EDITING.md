@@ -7,12 +7,12 @@ The site is plain HTML, CSS and JavaScript with no build step. Edit a file, comm
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page: projects marked `home: true` in `script.js` |
-| `work.html` | "More work": every project in `PROJECTS` |
 | `about.html` | The About text. It opens as an overlay when you click ABOUT, and also works as a page on its own |
 | `contact.html` | Placeholder (there was no Cargo code for it) |
+| `projects/index.html` | "More work": every project in `PROJECTS` |
 | `projects/*.html` | One page per project |
 | `projects/soaa/` | The UCLA School of the Arts and Architecture page (`index.html`) and its sub-projects |
-| `projects/bienpocomexicano/` | The Bien Poco Mexicano page (`index.html`) and its five pieces |
+| `projects/bienpocomexicano/` | The Bien Poco Mexicano page (`index.html`) and its five pieces. Nothing links here yet, on purpose |
 | `photography/` | The Photography page (`index.html`), Portraits and Events |
 | `projects/_template.html` | A blank project page to copy |
 | `styles.css` | All the styling. Colours, fonts and sizes are variables at the top |

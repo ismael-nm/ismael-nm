@@ -51,7 +51,9 @@ const SOAA_PROJECTS = [
   { title: "Mapping UCLA Arts",       tags: ["Illustration"],        image: "", page: "/projects/soaa/mappingsoaa.html",    cargoSet: "I0045892122" },
   { title: "Media Guides",            tags: ["Templates"],           image: "", page: "/projects/soaa/mediaguides.html",    cargoSet: "O3140659118" },
   { title: "Summer Programs Identity", tags: ["Identity"],           image: "", page: "/projects/soaa/summersessions.html", cargoSet: "E1354575527" },
-  { title: "Winter Holiday Postcards", tags: ["Motion Graphics"],    image: "", page: "/projects/soaa/holidays.html",       cargoSet: "K0320270589" }
+  { title: "Winter Holiday Postcards", tags: ["Motion Graphics"],    image: "", page: "/projects/soaa/holidays.html",       cargoSet: "K0320270589" },
+  // Fowler is also in PROJECTS above, so it shows on both grids
+  { title: "Fowler Museum",           tags: ["Tag"],                 image: "", page: "/projects/soaa/fowler.html" }
 ];
 
 // Tiles on the Bien Poco Mexicano page
