@@ -51,6 +51,8 @@ To add tile thumbnails, set `image: "/img/..."` on the project in `script.js`.
 | `<div class="gallery">` | A stack of images. Add `cols-2` or `cols-3` for a grid. Put `wide` on an item to make it fill the whole row |
 | `<figure>` + `<figcaption>` | An image with a caption under it |
 | `<div class="slideshow">` | A row of images you swipe or scroll sideways |
+| `<div class="justify">` | Photos in full-width rows of equal height, like Cargo's "justify" gallery. Change `--row-height` in `styles.css` to make rows taller or shorter |
+| `data-lightbox` | Add this to any gallery (e.g. `<div class="justify" data-lightbox>`) so clicking an image opens it large, with arrows to step through |
 | `<a class="back" href="index.html">← Back</a>` | A back link |
 | `<div class="project-grid" data-list="soaa">` | A grid of tiles from a list in `script.js` (`work`, `soaa`, `bienpoco`, `photography`) |
 
