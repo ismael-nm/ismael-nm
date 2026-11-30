@@ -6,6 +6,8 @@
       pages. To add, remove or reorder a tile, edit these lists.
    2. The code that draws the project tiles.
    3. The code that opens About as an overlay.
+   4. The code that lays out justified photo rows.
+   5. The click-to-enlarge photo overlay.
    ========================================================================== */
 
 
@@ -67,8 +69,8 @@ const BIENPOCO_PROJECTS = [
 
 // Tiles on the Photography page
 const PHOTOGRAPHY = [
-  { title: "Portraits", tags: [], image: "", page: "/photography/portraits.html", cargoSet: "E1832202038" },
-  { title: "Events",    tags: [], image: "", page: "/photography/events.html",    cargoSet: "T3022056374" }
+  { title: "Portraits", tags: [], image: "/img/photography/portraits/20250319-IMG_7341.webp", page: "/photography/portraits.html", cargoSet: "E1832202038" },
+  { title: "Events",    tags: [], image: "/img/photography/events/20250508-IMG_8910-Enhanced-NR.webp", page: "/photography/events.html",    cargoSet: "T3022056374" }
 ];
 
 // Which list each data-list="..." name points to
@@ -167,5 +169,76 @@ function openOverlay(content) {
   dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
   dialog.addEventListener("close", () => dialog.remove());
 
+  dialog.showModal();
+}
+
+
+/* ---------- 4. Justified photo rows --------------------------------------
+
+   Gives each photo in a .justify gallery its shape (--ar = width / height)
+   so styles.css can lay the rows out. It uses the width/height written on
+   the <img>, or the real size once the photo has loaded.
+   ------------------------------------------------------------------------- */
+
+document.querySelectorAll(".justify > img, .justify > video").forEach((media) => {
+  const setShape = (w, h) => { if (w && h) media.style.setProperty("--ar", w / h); };
+
+  setShape(media.getAttribute("width"), media.getAttribute("height"));
+
+  if (media.tagName === "IMG") {
+    const fromFile = () => setShape(media.naturalWidth, media.naturalHeight);
+    if (media.complete) fromFile(); else media.addEventListener("load", fromFile);
+  } else {
+    media.addEventListener("loadedmetadata", () => setShape(media.videoWidth, media.videoHeight));
+  }
+});
+
+
+/* ---------- 5. Click-to-enlarge overlay ----------------------------------
+
+   Put data-lightbox on any element, and clicking an image inside it opens
+   a large view. ← / → or the arrow buttons step through the images in that
+   element; Esc, the × button or a click outside the photo closes it.
+   ------------------------------------------------------------------------- */
+
+document.querySelectorAll("[data-lightbox]").forEach((group) => {
+  const images = [...group.querySelectorAll("img")];
+  images.forEach((img, i) => img.addEventListener("click", () => openLightbox(images, i)));
+});
+
+function openLightbox(images, start) {
+  let index = start;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.innerHTML = `
+    <img class="lightbox-image" alt="">
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous photo">&larr;</button>
+    <button class="lightbox-next" type="button" aria-label="Next photo">&rarr;</button>
+    <p class="lightbox-count"></p>`;
+  document.body.append(dialog);
+
+  const big = dialog.querySelector(".lightbox-image");
+  const count = dialog.querySelector(".lightbox-count");
+
+  function show(i) {
+    index = (i + images.length) % images.length;   // wrap around at either end
+    big.src = images[index].currentSrc || images[index].src;
+    big.alt = images[index].alt;
+    count.textContent = `${index + 1} / ${images.length}`;
+  }
+
+  dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+  dialog.querySelector(".lightbox-prev").addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".lightbox-next").addEventListener("click", () => show(index + 1));
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
+  dialog.addEventListener("close", () => dialog.remove());
+
+  show(start);
   dialog.showModal();
 }
