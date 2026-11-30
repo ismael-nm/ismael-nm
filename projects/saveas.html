@@ -8,46 +8,36 @@
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-<!-- Copied over from cargo site:
-<gallery-grid columns="1"><media-item class="" disable-zoom="true" hash="K2011141861320301471910090791729" slot="row-0-0 first-row last-in-row"></media-item></gallery-grid><br>
-<column-set gutter="0.0rem"><column-unit slot="0"><span class="page-headers"></span><span class="page-headers">Web Design &amp; Photography</span></column-unit><column-unit slot="1"><span class="page-headers">2024</span></column-unit><column-unit slot="2"><span class="page-headers">Tools:<br>
-<br>
-Visual Studio Pro<br>
-Adobe Lightroom<br>
-Adobe Photoshop
-</span></column-unit></column-set><br>
-<br>
-<column-set><column-unit slot="0"><span class="page-headers"></span><span class="page-headers">Online Exhibition</span></column-unit><column-unit slot="1">For UCLA DMA 2024 Undergraduate Exhibition, I documented every students artwork in the exhibition with artwork details. Using static HTML, CSS and Javascript, I created a website that would archive and showcase the artwork. It is now accessible by anyone.</column-unit></column-set><br>
-<column-set gutter="2"><column-unit slot="0"><div style="text-align: center"><a href="https://projects.dma.ucla.edu/exhibitions/save-as/#" target="_blank">Visit site<text-icon icon="north-east-arrow"></text-icon></a></div></column-unit></column-set><br>
-<column-set gutter="3.0rem" mobile-hide-empty="false" mobile-stack="true"><column-unit slot="0"><embed src="https://projects.dma.ucla.edu/exhibitions/save-as/#" style="width:100%; height:1080px; border: 5px solid gray;"><br>
-<br> 
-</column-unit></column-set><br>
--->
-
   <div class="page">
     <!-- Header: the same on every page. If you change the menu, change it on every page. -->
     <header class="site-header">
       <h1><a href="../index.html">Nicholas Ismael Martinez</a></h1>
       <ul class="menu">
-        <li><a href="../work.html">MORE WORK</a></li>
+        <li><a href="../projects/index.html">MORE WORK</a></li>
         <li><a href="../about.html" data-overlay>ABOUT</a></li>
         <li><a href="../contact.html">REACH OUT</a></li>
-        <li><a href="../photography.html">PHOTOGRAPHY</a></li>
+        <li><a href="../photography/index.html">PHOTOGRAPHY</a></li>
       </ul>
     </header>
 
-    <!-- PROJECT PAGE TEMPLATE
-         To add a project page: copy this file, rename it (e.g. my-project.html),
-         fill it in, then set page: "projects/my-project.html" for that project
-         in script.js so its tile links here.
-         Missing images: keep <span class="placeholder"></span> until you have them. -->
     <main>
-      <h2>Project title</h2>
-      <span class="cs-tag">Year · Role · Tags</span>
+      <div class="hero"><span class="placeholder"></span></div>
 
-      <span class="placeholder" role="img" aria-label="Image placeholder"></span>
+      <div class="meta page-headers">
+        <div>Web Design &amp; Photography</div>
+        <div>2024</div>
+        <div>Tools:<br><br>Visual Studio Pro<br>Adobe Lightroom<br>Adobe Photoshop</div>
+      </div>
 
-      <p class="cs-body">Project description goes here.</p>
+      <div class="section">
+        <h2 class="page-headers">Online Exhibition</h2>
+        <p>For UCLA DMA 2024 Undergraduate Exhibition, I documented every students artwork in the exhibition with artwork details. Using static HTML, CSS and Javascript, I created a website that would archive and showcase the artwork. It is now accessible by anyone.</p>
+      </div>
+
+      <p class="center"><a href="https://projects.dma.ucla.edu/exhibitions/save-as/" target="_blank" rel="noopener">Visit site ↗</a></p>
+
+      <!-- A live view of the exhibition website -->
+      <iframe class="embed" src="https://projects.dma.ucla.edu/exhibitions/save-as/" title="Save As... exhibition website" loading="lazy"></iframe>
     </main>
   </div>
 
