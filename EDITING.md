@@ -27,12 +27,14 @@ Every gray box is a `<span class="placeholder"></span>` standing in for an image
 ```
 becomes
 ```html
-<img src="/img/climatejustice/poster-1.jpg" alt="Climate Justice Conversations poster">
+<img src="/img/climatejustice/poster-1.webp" alt="Climate Justice Conversations poster">
 ```
 or, for a looping video:
 ```html
 <video src="/img/nikolausstadt/turntable.mp4" autoplay loop muted playsinline></video>
 ```
+
+Keep files web-sized: about 2,000 px on the long side (1,200 px for tile thumbnails), saved as WebP or JPEG, under ~500 KB each. Use MP4 instead of GIF or .mov for anything that moves (most browsers other than Safari can't play .mov).
 
 Start paths with `/img/...`. That way the same path works from any folder. (Preview with a local server, such as VS Code's Live Server, rather than double-clicking the file.)
 

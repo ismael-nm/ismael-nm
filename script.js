@@ -14,7 +14,7 @@
    Each project has:
      title     the name shown under the tile
      tags      the small grey text under the title (a list of words)
-     image     path or URL of the thumbnail, e.g. "images/my-project.jpg".
+     image     path or URL of the thumbnail, e.g. "images/my-project.webp".
                Leave it as "" to show a gray placeholder.
      video     (optional) path to a looping video to use instead of the image
      page      (optional) the project's own page, e.g. "projects/my-project.html".
@@ -29,18 +29,18 @@
    ------------------------------------------------------------------------- */
 
 const PROJECTS = [
-  { title: "UCLA School of the Arts and Architecture",  tags: ["Design and Illustrations"], image:"", video: "/img/thumbnails/arts_banner.mov", page: "/projects/soaa/index.html", home: true,  cargoSet: "L2710729009" },
-  { title: "Climate Justice Conversations",  tags: ["Branding and Identity"], image: "/img/thumbnails/cjc_banner.jpg", page: "/projects/climatejustice.html", home: true,  cargoSet: "E2977770204" },
-  { title: "Munchmals",  tags: ["Packaging and concept"], image: "/img/thumbnails/mm_banner.jpg", page: "/projects/munchmals.html", home: true,  cargoSet: "Z2860077452" },
-  { title: "Fowler Museum",  tags: ["Tag"], image: "/img/thumbnails/fowler_banner.jpg", page: "/projects/soaa/fowler.html", home: false, cargoSet: "H3382634283" },
-  { title: "Nikolausstadt",  tags: ["Narrative and Worldbuilding"], image: "/img/thumbnails/nks_banner.jpg", page: "/projects/nikolausstadt.html", home: true,  cargoSet: "G1424907104" },
-  { title: "Memento x HOLOGSTAR",  tags: ["Photo Direction"], image: "/img/thumbnails/memento_banner.jpg", page: "/projects/momento.html", home: false, cargoSet: "D0281336275" },
-  { title: "Cobble",  tags: ["Visual Design"], image: "/img/thumbnails/cobble_banner.jpg", page: "/projects/cobble.html", home: false, cargoSet: "F1939532521" },
-  { title: "SSTARRYYY",  tags: ["Motion Design"], image: "", video: "img/thumbnails/sstarryyy_banner.mp4", page: "/projects/sstarryyy.html", home: false, cargoSet: "L1200468446" },
-  { title: '"Save As..." Digital Exhibition',  tags: ["Web Design"], image: "/img/thumbnails/saveas_banner.jpg", page: "/projects/saveas.html", home: false, cargoSet: "R1917593182" },
-  { title: "The Modern Western World", tags: ["Concept Product"], image: "/img/thumbnails/vmww_banner.jpg", page: "/projects/tmww.html", home: false, cargoSet: "U2717923769" },
-  { title: "Bruin Bean", tags: ["Concept Identity"], image: "/img/thumbnails/bruinbean_banner.jpg", page: "/projects/bruinbean.html", home: false, cargoSet: "H3903400943" },
-  { title: "Captcha Tour 2022", tags: ["Visual Design"], image: "/img/thumbnails/", page: "/projects/captchatour.html", home: false, cargoSet: "Y1693420948" }
+  { title: "UCLA School of the Arts and Architecture",  tags: ["Design and Illustrations"], image:"", video: "/img/thumbnails/arts_banner.mp4", page: "/projects/soaa/index.html", home: true,  cargoSet: "L2710729009" },
+  { title: "Climate Justice Conversations",  tags: ["Branding and Identity"], image: "/img/thumbnails/cjc_banner.webp", page: "/projects/climatejustice.html", home: true,  cargoSet: "E2977770204" },
+  { title: "Munchmals",  tags: ["Packaging and concept"], image: "/img/thumbnails/mm_banner.webp", page: "/projects/munchmals.html", home: true,  cargoSet: "Z2860077452" },
+  { title: "Fowler Museum",  tags: ["Tag"], image: "/img/thumbnails/fowler_banner.webp", page: "/projects/soaa/fowler.html", home: false, cargoSet: "H3382634283" },
+  { title: "Nikolausstadt",  tags: ["Narrative and Worldbuilding"], image: "/img/thumbnails/nks_banner.webp", page: "/projects/nikolausstadt.html", home: true,  cargoSet: "G1424907104" },
+  { title: "Memento x HOLOGSTAR",  tags: ["Photo Direction"], image: "/img/thumbnails/memento_banner.webp", page: "/projects/momento.html", home: false, cargoSet: "D0281336275" },
+  { title: "Cobble",  tags: ["Visual Design"], image: "/img/thumbnails/cobble_banner.webp", page: "/projects/cobble.html", home: false, cargoSet: "F1939532521" },
+  { title: "SSTARRYYY",  tags: ["Motion Design"], image: "", video: "/img/thumbnails/sstarryyy_banner.mp4", page: "/projects/sstarryyy.html", home: false, cargoSet: "L1200468446" },
+  { title: '"Save As..." Digital Exhibition',  tags: ["Web Design"], image: "/img/thumbnails/saveas_banner.webp", page: "/projects/saveas.html", home: false, cargoSet: "R1917593182" },
+  { title: "The Modern Western World", tags: ["Concept Product"], image: "/img/thumbnails/vmww_banner.webp", page: "/projects/tmww.html", home: false, cargoSet: "U2717923769" },
+  { title: "Bruin Bean", tags: ["Concept Identity"], image: "/img/thumbnails/bruinbean_banner.webp", page: "/projects/bruinbean.html", home: false, cargoSet: "H3903400943" },
+  { title: "Captcha Tour 2022", tags: ["Visual Design"], image: "", page: "/projects/captchatour.html", home: false, cargoSet: "Y1693420948" }
 ];
 
 
