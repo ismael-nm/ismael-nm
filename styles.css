@@ -1,9 +1,9 @@
 /* ==========================================================================
    styles.css: one stylesheet for every page on the site.
 
-   Converted from the Cargo site's CSS. Sizes use "rem", and the root size is
-   set so 1rem = 10px. That keeps Cargo's numbers as they were:
-   1.6rem = 16px, 2.75rem = 27.5px, and so on.
+   Converted from the Cargo site's CSS. Sizes use "rem", which is the
+   html font-size below (1rem = 16px). Change that one number to scale
+   all the text and spacing on the site up or down.
 
    To change a colour or font across the whole site, edit the variables
    in the "Settings" block below.
@@ -46,7 +46,7 @@
 * { box-sizing: border-box; }
 
 html {
-  font-size: 100%;        /* 1rem = 10px */
+  font-size: 100%;        /* 1rem = 16px (the browser default) */
   scroll-behavior: smooth;
 }
 
@@ -122,12 +122,13 @@ h2 {
 .menu {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
   margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.menu li { flex: 1 1 0; }
+.menu li { white-space: nowrap; }  /* keep each link and its arrow on one line */
 
 .menu a {
   font-family: var(--font-display);
@@ -271,6 +272,115 @@ h2 {
 }
 
 
+/* ---------- Project pages ------------------------------------------------- */
+
+/* Big image at the top of a project page */
+.hero { margin-bottom: 2.5rem; }
+.hero .placeholder,
+.hero img,
+.hero video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--media-radius); }
+
+/* Bold black label text (Cargo's "Page Headers" style) */
+.page-headers {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+}
+
+/* The row of facts under the hero: role, year, tools...
+   Each <div> becomes a column. */
+.meta {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--gutter);
+  margin-bottom: 4rem;
+}
+.meta p { margin: 0; }
+
+/* A section: a bold label on the left, text on the right.
+   Add class "wide-text" to give the text more room (Cargo's 4 / 8 split). */
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  margin: 4rem 0 2rem;
+}
+.section.wide-text { grid-template-columns: 1fr 2fr; }
+.section > :first-child { margin: 0; }
+.section p { margin: 0 0 1em; }
+
+/* Centered, narrower block of text */
+.narrow {
+  max-width: 50%;
+  margin: 4rem auto;
+}
+
+/* A grid of images. Add "cols-2" or "cols-3" for more per row.
+   Give one item class "wide" to make it fill the whole row. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.gallery.cols-2 { --cols: 2; }
+.gallery.cols-3 { --cols: 3; }
+.gallery .wide { grid-column: 1 / -1; }
+.gallery img,
+.gallery video { width: 100%; border-radius: var(--media-radius); }
+
+/* An image with a caption under it */
+figure { margin: 0; }
+figcaption {
+  margin-top: 0.5em;
+  text-align: center;
+}
+
+/* A row of images you can swipe or scroll sideways (replaces Cargo's slideshow) */
+.slideshow {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.slideshow > * {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+/* "← Back" link on sub-pages */
+.back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-menu);
+  text-decoration: none;
+}
+.back:hover { color: var(--color-menu-hover); }
+
+/* An embedded website */
+.embed {
+  width: 100%;
+  height: 80vh;
+  border: 5px solid gray;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding-left: 2em;
+}
+
+/* Heading above a "More projects" grid */
+.grid-heading {
+  margin: 6rem 0 2rem;
+  text-align: center;
+}
+
+
 /* ---------- About overlay ------------------------------------------------- */
 
 /* The About page opens on top of the current page as an overlay.
@@ -311,6 +421,12 @@ h2 {
   /* Grids and the About split become a single column */
   .project-grid { grid-template-columns: 1fr; gap: 2rem; }
   .split { grid-template-columns: 1fr; }
+
+  /* Project pages: everything goes to one column */
+  .meta { grid-auto-flow: row; gap: 1.5rem; }
+  .section, .section.wide-text { grid-template-columns: 1fr; gap: 1rem; }
+  .narrow { max-width: none; }
+  .gallery.cols-3 { --cols: 2; }
 
   .tile { padding: 1.25rem; }
   .tile-title, .tile-tags { font-size: 1.6rem; }

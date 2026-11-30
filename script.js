@@ -1,9 +1,9 @@
 /* ==========================================================================
    script.js: shared by every page.
 
-   1. PROJECTS: the list of projects shown on the Home and Work pages.
-      To add, remove or reorder a project, edit this list. Nothing else
-      needs to change.
+   1. PROJECTS: the list of projects shown on the Home and Work pages,
+      plus smaller lists for the SOAA, Bien Poco Mexicano and Photography
+      pages. To add, remove or reorder a tile, edit these lists.
    2. The code that draws the project tiles.
    3. The code that opens About as an overlay.
    ========================================================================== */
@@ -44,11 +44,48 @@ const PROJECTS = [
 ];
 
 
+/* Smaller lists of tiles for section pages. Same fields as above. */
+
+// Tiles on the UCLA School of the Arts and Architecture page
+const SOAA_PROJECTS = [
+  { title: "Mapping UCLA Arts",       tags: ["Illustration"],        image: "", page: "/projects/soaa/mappingsoaa.html",    cargoSet: "I0045892122" },
+  { title: "Media Guides",            tags: ["Templates"],           image: "", page: "/projects/soaa/mediaguides.html",    cargoSet: "O3140659118" },
+  { title: "Summer Programs Identity", tags: ["Identity"],           image: "", page: "/projects/soaa/summersessions.html", cargoSet: "E1354575527" },
+  { title: "Winter Holiday Postcards", tags: ["Motion Graphics"],    image: "", page: "/projects/soaa/holidays.html",       cargoSet: "K0320270589" }
+];
+
+// Tiles on the Bien Poco Mexicano page
+const BIENPOCO_PROJECTS = [
+  { title: "Bien Poco Mexicano",                      tags: ["Printmaking"],  image: "", page: "/projects/bienpocomexicano/print.html" },
+  { title: "Mexican Signs no. 1-5",                   tags: ["Sculpture"],    image: "", page: "/projects/bienpocomexicano/signs.html" },
+  { title: "Mexican-American Flag Reconstruction",    tags: ["Textile"],      image: "", page: "/projects/bienpocomexicano/flag.html" },
+  { title: "How Much Mexican Are You?",               tags: ["Posters"],      image: "", page: "/projects/bienpocomexicano/posters.html" },
+  { title: "Papeles Picado no. 1-5",                  tags: ["Laser cut"],    image: "", page: "/projects/bienpocomexicano/papelespicado.html" }
+];
+
+// Tiles on the Photography page
+const PHOTOGRAPHY = [
+  { title: "Portraits", tags: [], image: "", page: "/photography/portraits.html", cargoSet: "E1832202038" },
+  { title: "Events",    tags: [], image: "", page: "/photography/events.html",    cargoSet: "T3022056374" }
+];
+
+// Which list each data-list="..." name points to
+const LISTS = {
+  work: PROJECTS,
+  soaa: SOAA_PROJECTS,
+  bienpoco: BIENPOCO_PROJECTS,
+  photography: PHOTOGRAPHY
+};
+
+
 /* ---------- 2. Project tiles ---------------------------------------------
 
    Any element with class "project-grid" is filled with tiles.
-   data-show="home" shows only projects marked home: true;
-   data-show="all" shows every project.
+     data-list="soaa"    which list to use (see LISTS above; default "work")
+     data-show="home"    only projects marked home: true
+     data-exclude="/projects/soaa/mappingsoaa.html"
+                         leave out one page (e.g. the page you're on, for
+                         an "Other projects" grid)
    ------------------------------------------------------------------------- */
 
 function makeTile(project) {
@@ -82,9 +119,11 @@ function makeTile(project) {
 }
 
 document.querySelectorAll(".project-grid").forEach((grid) => {
+  const list = LISTS[grid.dataset.list || "work"] || [];
   const homeOnly = grid.dataset.show === "home";
-  PROJECTS
+  list
     .filter((p) => !homeOnly || p.home)
+    .filter((p) => p.page !== grid.dataset.exclude)
     .forEach((p) => grid.append(makeTile(p)));
 });
 
