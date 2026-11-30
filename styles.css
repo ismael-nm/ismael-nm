@@ -381,6 +381,104 @@ blockquote {
 }
 
 
+/* ---------- Justified photo rows (Cargo's "justify" gallery) -------------
+
+   Photos sit in rows that all fill the full width. Every photo in a row
+   is the same height, and each keeps its own shape. script.js reads each
+   photo's shape and stores it as --ar (width / height).
+   Change --row-height to make rows taller or shorter: it's a share of the
+   gallery's width (25cqw = a quarter), so rows hold 2-3 photos at any size. */
+.justify {
+  container-type: inline-size;
+  --row-height: 25cqw;
+  --gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: 2rem 0;
+}
+
+.justify > img,
+.justify > video,
+.justify > .placeholder {
+  --ar: 1.5;   /* replaced per photo by script.js */
+  flex: var(--ar) var(--ar) calc(var(--ar) * var(--row-height));
+  width: 0;    /* let flex decide the width */
+  height: auto;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+  border-radius: var(--media-radius);
+}
+
+/* Stops the last row stretching to full width when it only has a few photos */
+.justify::after {
+  content: "";
+  flex: 1000000 1 0;
+}
+
+
+/* ---------- Click-to-enlarge overlay -------------------------------------
+
+   Any image inside an element with data-lightbox opens large when clicked.
+   Use the arrows (or ← → keys) to step through, Esc or a click outside
+   the photo to close. */
+[data-lightbox] img { cursor: zoom-in; }
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+}
+
+.lightbox-image {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100% - 10rem);
+  max-height: calc(100% - 9rem);
+  object-fit: contain;
+  border-radius: var(--media-radius);
+}
+
+.lightbox button {
+  position: absolute;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(87, 87, 87, 0.35);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox button:hover { background: var(--color-accent); }
+.lightbox-close { top: 1.5rem; right: 1.5rem; }
+.lightbox-prev  { left: 1.5rem;  top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 1.5rem; top: 50%; transform: translateY(-50%); }
+
+.lightbox-count {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.4rem;
+}
+
+
 /* ---------- About overlay ------------------------------------------------- */
 
 /* The About page opens on top of the current page as an overlay.
@@ -427,6 +525,11 @@ blockquote {
   .section, .section.wide-text { grid-template-columns: 1fr; gap: 1rem; }
   .narrow { max-width: none; }
   .gallery.cols-3 { --cols: 2; }
+
+  /* Shorter photo rows and a full-width enlarged photo on phones */
+  .justify { --row-height: 40cqw; --gap: 0.75rem; }
+  .lightbox-image { max-width: 100%; max-height: calc(100% - 10rem); }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 1rem; transform: none; }
 
   .tile { padding: 1.25rem; }
   .tile-title, .tile-tags { font-size: 1.6rem; }
