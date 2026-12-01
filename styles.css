@@ -278,7 +278,7 @@ h2 {
 .hero { margin-bottom: 2.5rem; }
 .hero .placeholder,
 .hero img,
-.hero video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--media-radius); }
+.hero video { width: 100%; aspect-ratio: auto; object-fit: cover; border-radius: var(--media-radius); }
 
 /* Bold black label text (Cargo's "Page Headers" style) */
 .page-headers {
